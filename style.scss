@@ -1,0 +1,120 @@
+:root {
+    --bg-card-sedans: hsl(31, 77%, 52%);
+    --bg-card-suvs: hsl(184, 100%, 22%);
+    --bg-card-luxury: hsl(179, 100%, 13%); 
+    --bg-main: hsl(0, 0%, 95%);
+    --text-body: hsla(0, 0%, 100%, 0.75);
+    --font-body: 'Lexend Deca', sans-serif;
+    --font-title: 'Big Shoulders', sans-serif;
+    --text-size-base: 0.9375rem;
+}
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: var(--bg-main);
+    font-family: var(--font-body);
+    font-size: var(--text-size-base);
+    line-height: 1.6;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    min-block-size: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+main {
+    inline-size: 100%;
+}
+.cards {
+    margin-inline: auto;
+    border-radius: 0.5rem;
+    max-inline-size: 20.4375rem;
+    overflow: hidden;
+}
+.visually-hidden {
+    inline-size: 1px;
+    block-size: 1px;
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.card {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    &--sedans {
+        background-color: var(--bg-card-sedans);
+    }
+    &--suvs {
+        background-color: var(--bg-card-suvs);
+    }
+    &--luxury {
+        background-color: var(--bg-card-luxury);
+    }
+    &__icon {
+        margin-block-end: 2.1875rem;
+    }
+    &__title {
+        font-family: var(--font-title);
+        font-size: 2.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--bg-main);
+        margin-block-end: 1.5625rem;
+        text-transform: uppercase;
+    }
+    &__description {
+        color: var(--text-body);
+        font-weight: 400;
+        margin-block-end: 1.5625rem;
+    }
+    &__link {
+        text-decoration: none;
+        background-color: var(--bg-main);
+        padding: 0.75rem 1.875rem;
+        border-radius: 1.5625rem;
+        border: 2px solid transparent;
+        .card--sedans & {
+            color: var(--bg-card-sedans);
+        }
+        .card--suvs & {
+            color: var(--bg-card-suvs);
+        }
+        .card--luxury & {
+            color: var(--bg-card-luxury);
+        }
+        &:hover, &:focus-visible {
+            background-color: transparent;
+            color: var(--bg-main);
+            border-color: var(--bg-main);
+        }
+    }
+}
+.attribution {
+    font-size: 0.6875rem;
+    text-align: center;
+    a {
+        color: var(--bg-card-suvs);
+    }
+}
+@media (min-width: 48rem) {
+    .cards {
+    max-inline-size: 57.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    }
+    .card {
+        &__description {
+            margin-block-end: 5.1875rem;
+        }
+        &__link {
+            margin-block-start: auto;
+        }
+    }
+}
